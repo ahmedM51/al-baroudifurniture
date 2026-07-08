@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البارودي - للركن والستائر والمطابخ</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom Styles -->
+    <style>
+        /* Apply Cairo font */
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* UPDATED: New, warmer, and more cohesive color palette */
+        :root {
+            --primary-color: #8D6E63;      /* Sophisticated Brown */
+            --secondary-color: #C8A97E;     /* Soft Gold */
+            --dark-color: #4E342E;          /* Rich, Deep Brown for headings/footer */
+            --light-color: #ffffff;         /* White */
+            --bg-main: #FDFBF8;             /* Warm Off-white for main background */
+            --bg-accent: #F5F1EB;           /* Light beige for accent sections */
+            --text-main: #5D4037;           /* Main text color (dark warm brown) */
+            --text-muted: #A1887F;          /* Muted text color (lighter warm brown) */
+        }
+
+        /* Applying the new color scheme */
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        .bg-dark { background-color: var(--dark-color); }
+        .bg-accent { background-color: var(--bg-accent); }
+        .text-primary { color: var(--primary-color); }
+        .text-secondary { color: var(--secondary-color); }
+        .text-dark { color: var(--dark-color); }
+        .text-muted { color: var(--text-muted); }
+        .border-primary { border-color: var(--primary-color); }
+        .border-secondary { border-color: var(--secondary-color); }
+
+        /* Hero Slider Styles */
+        .hero-slider .slide {
+            display: none;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .hero-slider .slide.active {
+            display: block;
+        }
+
+        /* Section fade-in animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom button style */
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            font-weight: bold;
+            padding: 12px 32px;
+            border-radius: 9999px; /* pill shape */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-primary:hover {
+            background-color: #795548; /* Darker shade of primary */
+            transform: translateY(-2px);
+            box-shadow: 0 7px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Product card hover effect */
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        .product-card img {
+            transition: transform 0.4s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="home" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-primary">البارودي</a>
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                <a href="#home" class="text-main hover:text-primary transition duration-300">الرئيسية</a>
+                <a href="#products" class="text-main hover:text-primary transition duration-300">منتجاتنا</a>
+                <a href="#services" class="text-main hover:text-primary transition duration-300">خدماتنا</a>
+                <a href="https://wa.me/201004142861" target="_blank" rel="noopener noreferrer" class="bg-secondary text-white font-bold px-5 py-2 rounded-full hover:bg-opacity-90 transition">تواصل معنا</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden flex items-center text-primary">
+                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-gray-200">
+            <a href="#home" class="block py-2 text-main hover:text-primary">الرئيسية</a>
+            <a href="#products" class="block py-2 text-main hover:text-primary">منتجاتنا</a>
+            <a href="#services" class="block py-2 text-main hover:text-primary">خدماتنا</a>
+            <a href="https://wa.me/201004142861" target="_blank" rel="noopener noreferrer" class="block py-2 text-main hover:text-primary">تواصل معنا</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section with Slider -->
+        <section class="hero-slider relative h-[70vh] w-full overflow-hidden">
+            <!-- Slide 1 -->
+            <div class="slide active absolute inset-0 bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2070&auto=format&fit=crop');">
+                <div class="w-full h-full flex items-center justify-center bg-black bg-opacity-50">
+                    <div class="text-center max-w-3xl mx-auto px-4">
+                        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">جودة التصنيع وجمال التصميم</h1>
+                        <p class="text-lg md:text-xl mb-8">أحدث موديلات الركنات، الستائر، المطابخ والموبيليا الحديثة.</p>
+                        <a href="#products" class="btn-primary">شاهد أحدث الموديلات</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide absolute inset-0 bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1540574163024-588462b3b7c9?q=80&w=2070&auto=format&fit=crop');">
+                <div class="w-full h-full flex items-center justify-center bg-black bg-opacity-50">
+                     <div class="text-center max-w-3xl mx-auto px-4">
+                        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">تفصيل حسب الطلب</h1>
+                        <p class="text-lg md:text-xl mb-8">نصنع لك الأثاث الذي تحلم به، بالمقاسات والألوان التي تختارها.</p>
+                        <a href="#services" class="btn-primary">اعرف المزيد عن خدماتنا</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide absolute inset-0 bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=2127&auto=format&fit=crop');">
+                <div class="w-full h-full flex items-center justify-center bg-black bg-opacity-50">
+                     <div class="text-center max-w-3xl mx-auto px-4">
+                        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">تجديد يبعث الحياة</h1>
+                        <p class="text-lg md:text-xl mb-8">نعيد لأثاثك القديم رونقه وجماله ليبدو كأنه جديد تماماً.</p>
+                        <a href="#services" class="btn-primary">جدد أثاثك الآن</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-dark">أحدث منتجاتنا</h2>
+                    <p class="text-muted mt-2">تشكيلة مختارة من أفضل تصميماتنا التي تجمع بين الأناقة والجودة.</p>
+                </div>
+                <!-- Products will be dynamically inserted here -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product Card Template (hidden) -->
+                    <template id="product-card-template">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col product-card">
+                            <div class="overflow-hidden h-80">
+                                <img src="" alt="" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col">
+                                <h3 class="font-bold text-xl mb-2 text-dark"></h3>
+                                <p class="text-muted mb-4 flex-grow"></p>
+                                <p class="text-3xl font-bold text-primary mb-5"></p>
+                                <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-opacity-90 transition-colors font-semibold order-now-btn">اطلب الآن عبر واتساب</button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="bg-white py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-dark">خدماتنا المميزة</h2>
+                    <p class="text-muted mt-2">نقدم حلولاً متكاملة لتلبية جميع احتياجاتك من الأثاث.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div class="rounded-lg overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1598928636135-d146006ff4be?q=80&w=2070&auto=format&fit=crop" alt="[صورة أثاث يتم تصنيعه]" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold mb-4 text-primary">تصنيع حسب الطلب</h3>
+                        <p class="leading-relaxed text-lg">لديك تصميم في خيالك؟ نحن نحوله إلى حقيقة. نقوم بتنفيذ أي موديل بالمقاسات والألوان ونوع القماش الذي تختاره بنفسك ليتناسب تماماً مع ديكور منزلك.</p>
+                    </div>
+                </div>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-16 items-center">
+                     <div class="flex flex-col justify-center md:order-2">
+                        <h3 class="text-3xl font-bold mb-4 text-primary">تجديد وتنجيد الأثاث</h3>
+                        <p class="leading-relaxed text-lg">لا تتخلص من أثاثك القديم! نقدم خدمة تجديد وتنجيد الركنات والأنتريهات القديمة لتعود كالجديدة تماماً، مع تغيير الأقمشة والإسفنج وإصلاح الأخشاب.</p>
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-xl md:order-1">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=2070&auto=format&fit=crop" alt="[صورة غرفة معيشة أنيقة]" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-accent fade-in-section">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-dark">تواصل معنا</h2>
+                     <p class="text-muted mt-2">نسعد باستقبال استفساراتكم وطلباتكم. اضغط على الزر للتواصل مباشرة.</p>
+                </div>
+                <div class="bg-white p-8 sm:p-12 rounded-lg shadow-lg max-w-4xl mx-auto">
+                    <div class="text-center space-y-10">
+                        <!-- Contact Info -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6 text-primary">معلومات التواصل</h3>
+                            <div class="space-y-6 text-lg">
+                                <p class="flex items-center justify-center text-center">
+                                    <i class="fas fa-map-marker-alt ml-3 text-primary text-2xl"></i>
+                                    <span>قنا - قفط - ش المحطة - غرب مركز قفط</span>
+                                </p>
+                                <!-- WhatsApp Button -->
+                                <a href="https://wa.me/201004142861" target="_blank" rel="noopener noreferrer" 
+                                   class="inline-block bg-green-500 text-white font-bold py-4 px-10 rounded-full hover:bg-green-600 transition-all text-xl shadow-lg transform hover:scale-105">
+                                    <i class="fab fa-whatsapp ml-3"></i>
+                                    تواصل معنا عبر واتساب
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Map -->
+                         <div>
+                             <h3 class="text-2xl font-bold mb-6 text-primary">موقعنا على الخريطة</h3>
+                             <div class="rounded-lg overflow-hidden h-80 shadow-md border border-gray-200">
+                                 <iframe 
+                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28435.41944510198!2d32.7970188407475!3d25.99245587132896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1446713e2f70faf7%3A0xf38515494879a134!2sQift%2C%20Markaz%20Qift%2C%20Qena%20Governorate!5e0!3m2!1sen!2seg!4v1722528890250!5m2!1sen!2seg" 
+                                     width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" 
+                                     referrerpolicy="no-referrer-when-downgrade">
+                                 </iframe>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-8">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold text-white">البارودي للموبيليا الحديثة</h3>
+            <p class="text-gray-300 mt-2 mb-6 max-w-lg mx-auto">نلتزم بتقديم أجود أنواع الأثاث المصنوع بحرفية وشغف ليدوم طويلاً ويزين منزلكم.</p>
+            <div class="flex justify-center space-x-6 space-x-reverse mb-8">
+                <a href="https://www.facebook.com/share/19HgCiYpSK/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition text-2xl"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/201004142861" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition text-2xl"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2025 البارودي. جميع الحقوق محفوظة.</p>
+            <p class="text-gray-500 text-xs mt-2">تصميم وتطوير بواسطة ahmed mohamed</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-5 right-5 bg-primary text-white p-3 rounded-full shadow-lg opacity-0 invisible hover:bg-opacity-80 transition-all">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Mock API Data for Products ---
+            const products = [
+                {
+                    name: "ركنة مودرن رمادي",
+                    description: "تصميم عصري ومريح، مثالية لغرف المعيشة الحديثة.",
+                    price: " ",
+                    image: "https://d.top4top.io/p_3506k2cd19.jpeg"
+                },
+                {
+                    name: "طقم صالون كلاسيك",
+                    description: "فخامة الخشب والذوق الرفيع، يضيف لمسة من الأناقة.",
+                    price: " ",
+                    image: "https://c.top4top.io/p_3506l2tw18.jpeg"
+                },
+                {
+                    name: "أنتريه مودرن ديزاين",
+                    description: "بساطة وجاذبية في التصميم، متوفر بألوان متعددة.",
+                    price: " ",
+                    image: "https://a.top4top.io/p_3506gs29f6.jpeg"
+                },
+                {
+                    name: "ركنة عملية بيج",
+                    description: "حجم مناسب لمعظم المساحات مع تصميم عملي وأنيق.",
+                    price: " ",
+                    image: "https://l.top4top.io/p_3506wwhoh5.jpeg"
+                },
+                {
+                    name: "طقم أنتريه مخمل كحلي",
+                    description: "قماش مخملي فاخر يمنح شعوراً بالراحة والتميز.",
+                    price: " ",
+                    image: "https://k.top4top.io/p_350698zvn4.jpeg"
+                },
+                {
+                    name: "صالون كلاسيك مدهب",
+                    description: "قطعة فنية تجمع بين أصالة الماضي وروعة الحاضر.",
+                    price: " ",
+                    image: "https://j.top4top.io/p_35069kqsb3.jpeg"
+                },
+                {
+                    name: "أنتريه بسيط وعملي",
+                    description: "تصميم هادئ ومريح يناسب جميع الأذواق.",
+                    price: " ",
+                    image: "https://b.top4top.io/p_3506q36kn7.jpeg"
+                },
+                {
+                    name: "ركنة زيتي مريحة",
+                    description: "لون مميز وتصميم يوفر أقصى درجات الراحة والاسترخاء.",
+                    price: " ",
+                    image: "https://i.top4top.io/p_3506wkoz62.jpeg"
+                },
+                {
+                    name: "ستائر فاخرة",
+                    description: "حوّل مساحتك الخاصة إلى قصر من الأحلام مع تشكيلتنا الجديدة من الستائر الفاخرة.",
+                    price: " ",
+                    image: "https://h.top4top.io/p_3506n2pj81.jpeg"
+                }
+            ];
+
+            // --- Function to Load Products Dynamically ---
+            function loadProducts() {
+                const productGrid = document.getElementById('product-grid');
+                const template = document.getElementById('product-card-template');
+
+                if (!productGrid || !template) return;
+
+                productGrid.innerHTML = ''; 
+
+                products.forEach(product => {
+                    const clone = template.content.cloneNode(true);
+                    
+                    const card = clone.querySelector('.product-card');
+                    if (card) {
+                        card.dataset.productName = product.name;
+                    }
+                    
+                    clone.querySelector('img').src = product.image;
+                    clone.querySelector('img').alt = `[صورة ${product.name}]`;
+                    clone.querySelector('h3').textContent = product.name;
+                    clone.querySelector('p:nth-of-type(1)').textContent = product.description;
+                    clone.querySelector('p:nth-of-type(2)').textContent = product.price;
+
+                    productGrid.appendChild(clone);
+                });
+            }
+
+            // --- "Order Now" Button Logic ---
+            function handleOrderClick() {
+                const productGrid = document.getElementById('product-grid');
+                if (!productGrid) return;
+                
+                productGrid.addEventListener('click', function(event) {
+                    if (event.target.classList.contains('order-now-btn')) {
+                        const card = event.target.closest('.product-card');
+                        if (card) {
+                            const productName = card.dataset.productName;
+                            const phoneNumber = '201004142861'; // UPDATED PHONE NUMBER
+                            const message = encodeURIComponent(`مرحباً، أود الاستفسار عن منتج: ${productName}`);
+                            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+                            window.open(whatsappURL, '_blank');
+                        }
+                    }
+                });
+            }
+
+            // --- Hero Slider Logic ---
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.hero-slider .slide');
+            const slideInterval = 5000; // 5 seconds
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    if (i === index) {
+                        slide.classList.add('active');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                if (slides.length === 0) return;
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // --- Scroll to Top Button ---
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (scrollTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        scrollTopBtn.classList.remove('opacity-0', 'invisible');
+                    } else {
+                        scrollTopBtn.classList.add('opacity-0', 'invisible');
+                    }
+                });
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // --- Smooth Scrolling for Anchor Links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Fade-in Sections on Scroll ---
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+
+            // --- Initializations ---
+            loadProducts(); 
+            handleOrderClick(); 
+            if (slides.length > 1) {
+                setInterval(nextSlide, slideInterval); 
+            }
+        });
+    </script>
+</body>
+</html>
